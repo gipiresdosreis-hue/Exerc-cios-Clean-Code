@@ -1,20 +1,23 @@
 
 public class Main {
-    double valorMaximo = 200.0;
-    double desconto = 0.10;
-    double valorAdicional = 15.0;
-    double valorInicial = 100.0;
 
-     void main() {
-        System.out.println(calcularTotal(valorInicial));
+    static final double taxaBonus = 0.2;
+
+    public static void main(String[] args) {
+        double salarioBase = 2000.0;
+
+        System.out.println(calculoDeBonusTotal(salarioBase));
     }
 
-    public double calcularTotal(double valorInicial) {
-        if (valorInicial > valorMaximo) {
-            return valorInicial - (valorInicial * desconto);
-        }
-        return valorInicial + valorAdicional;
+    public static double calculoDeBonusTotal(double salarioBase) {
+        double valorFinal = salarioBase * taxaBonus;
+        return valorFinal;
     }
 }
+
+
+
+
+
 
 
