@@ -1,57 +1,42 @@
 
-import java.util.Scanner;
-import java.io.FileWriter;
+import java.io.BufferedReader;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
 import java.io.IOException;
 
 public class Main {
 
+    private static final String nomeArquivo = "alunos.txt";
+
     public static void main(String[] args) {
-
-        Scanner entrada = new Scanner(System.in);
-
-        String nome;
-        int idade;
-
-        System.out.println("Informe seu nome:");
-        nome = entrada.nextLine();
-
-        System.out.println("Informe sua idade:");
-        idade = entrada.nextInt();
-
-        if (idade >= 18) {
-            System.out.println("Maior de idade");
-        } else {
-            System.out.println("Menor de idade");
-        }
-
-        salvarArquivo(nome, idade);
-
-        entrada.close();
+        lerAlunos();
     }
 
-    public static void salvarArquivo(String nome, int idade) {
+    public static void lerAlunos() {
 
-        try {
-            FileWriter arquivo = new FileWriter("cadastro.txt");
+        try (BufferedReader leitor = new BufferedReader(
+                new FileReader(nomeArquivo))) {
 
-            arquivo.write("Nome: " + nome );
-            arquivo.write("Idade: " + idade);
+            exibirConteudo(leitor);
 
-            if (idade >= 18) {
-                arquivo.write(" Maior de idade");
-            } else {
-                arquivo.write("Menor de idade");
-            }
-
-            arquivo.close();
-
-            System.out.println("Cadastro salvo com sucesso!");
+        } catch (FileNotFoundException e) {
+            System.out.println("Erro: arquivo não encontrado: " + nomeArquivo);
 
         } catch (IOException e) {
-            System.out.println("Erro ao salvar o arquivo: " + e.getMessage());
+            System.out.println("Erro durante a leitura do arquivo: " + e.getMessage());
+        }
+    }
+
+    private static void exibirConteudo(BufferedReader leitor) throws IOException {
+
+        String linha;
+
+        while ((linha = leitor.readLine()) != null) {
+            System.out.println(linha);
         }
     }
 }
+
 
 
 
