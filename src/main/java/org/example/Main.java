@@ -1,46 +1,34 @@
 
-import java.io.BufferedReader;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.IOException;
+package org.example;
 
 public class Main {
 
-    private static final String nomeArquivo = "alunos.txt";
-
     public static void main(String[] args) {
-        lerAlunos();
+
+        double valorVenda = 6000.0;
+
+        double comissao = calcularComissao(valorVenda);
+
+        System.out.println("Comissão: R$ " + comissao);
     }
 
-    public static void lerAlunos() {
+    public static double calcularComissao(double valorVenda) {
 
-        try (BufferedReader leitor = new BufferedReader(
-                new FileReader(nomeArquivo))) {
+        double comissaoBaixa = 0.05;
+        double comissaoMedia = 0.10;
+        double comissaoAlta = 0.15;
 
-            exibirConteudo(leitor);
+        if (valorVenda < 1000) {
+            return valorVenda * comissaoBaixa;
 
-        } catch (FileNotFoundException e) {
-            System.out.println("Erro: arquivo não encontrado: " + nomeArquivo);
+        } else if (valorVenda <= 5000) {
+            return valorVenda * comissaoMedia;
 
-        } catch (IOException e) {
-            System.out.println("Erro durante a leitura do arquivo: " + e.getMessage());
-        }
-    }
-
-    private static void exibirConteudo(BufferedReader leitor) throws IOException {
-
-        String linha;
-
-        while ((linha = leitor.readLine()) != null) {
-            System.out.println(linha);
+        } else {
+            return valorVenda * comissaoAlta;
         }
     }
 }
-
-
-
-
-
 
 
 
