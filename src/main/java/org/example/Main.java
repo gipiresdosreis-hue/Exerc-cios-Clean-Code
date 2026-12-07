@@ -1,32 +1,68 @@
 
+import java.util.Scanner;
+import java.io.FileWriter;
+import java.io.IOException;
+
 public class Main {
 
     public static void main(String[] args) {
 
-        double renda = 3000.0;
-        int idade = 25;
-        boolean nomeLimpo = true;
+        Scanner entrada = new Scanner(System.in);
 
-        System.out.println(aprovarEmprestimo(renda, idade, nomeLimpo));
+        String nome;
+        int idade;
+
+        System.out.println("Informe seu nome:");
+        nome = entrada.nextLine();
+
+        System.out.println("Informe sua idade:");
+        idade = entrada.nextInt();
+
+        if (idade >= 18) {
+            System.out.println("Maior de idade");
+        } else {
+            System.out.println("Menor de idade");
+        }
+
+        salvarArquivo(nome, idade);
+
+        entrada.close();
     }
 
-    public static boolean aprovarEmprestimo(double renda, int idade, boolean nomeLimpo) {
+    public static void salvarArquivo(String nome, int idade) {
 
-        if (idade < 18) {
-            return false;
+        try {
+            FileWriter arquivo = new FileWriter("cadastro.txt");
+
+            arquivo.write("Nome: " + nome );
+            arquivo.write("Idade: " + idade);
+
+            if (idade >= 18) {
+                arquivo.write(" Maior de idade");
+            } else {
+                arquivo.write("Menor de idade");
+            }
+
+            arquivo.close();
+
+            System.out.println("Cadastro salvo com sucesso!");
+
+        } catch (IOException e) {
+            System.out.println("Erro ao salvar o arquivo: " + e.getMessage());
         }
-
-        if (!nomeLimpo) {
-            return false;
-        }
-
-        if (renda < 2500.0) {
-            return false;
-        }
-
-        return true;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
 
 
 
