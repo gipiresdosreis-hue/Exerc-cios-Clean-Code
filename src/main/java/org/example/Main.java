@@ -1,16 +1,19 @@
 
 public class Main {
-    static void main() {
-        int idade = 20;
-        System.out.println(verificacaoIdade(idade));
+    double valorMaximo = 200.0;
+    double desconto = 0.10;
+    double valorAdicional = 15.0;
+    double valorInicial = 100.0;
+
+     void main() {
+        System.out.println(calcularTotal(valorInicial));
     }
 
-    public static boolean verificacaoIdade(int idade) {
-
-        if (idade >= 18) {
-            return true;
+    public double calcularTotal(double valorInicial) {
+        if (valorInicial > valorMaximo) {
+            return valorInicial - (valorInicial * desconto);
         }
-        return false;
+        return valorInicial + valorAdicional;
     }
 }
 
