@@ -1,14 +1,17 @@
 
 public class Main {
-    static void main(){
-        int valor1 = 12;
-        int valor2 = 2;
-        System.out.println(multiplicação(valor1 , valor2));
+    static void main() {
+        int idade = 20;
+        System.out.println(verificacaoIdade(idade));
     }
 
-    public static double multiplicação (double valor1 , int valor2 ) {
-        double resultado = valor1 * valor2;
-        return resultado;
+    public static boolean verificacaoIdade(int idade) {
 
+        if (idade >= 18) {
+            return true;
+        }
+        return false;
     }
 }
+
+
