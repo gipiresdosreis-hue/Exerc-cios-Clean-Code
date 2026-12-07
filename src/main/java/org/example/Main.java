@@ -3,22 +3,28 @@ public class Main {
 
     public static void main(String[] args) {
 
-        double[] turmaA = {7.5, 8.0, 6.5, 9.0};
-        double[] turmaB = {5.0, 6.0, 7.0, 8.0};
+        double renda = 3000.0;
+        int idade = 25;
+        boolean nomeLimpo = true;
 
-        System.out.println("Média A: " + calcularMedia(turmaA));
-        System.out.println("Média B: " + calcularMedia(turmaB));
+        System.out.println(aprovarEmprestimo(renda, idade, nomeLimpo));
     }
 
-    public static double calcularMedia(double[] notas) {
+    public static boolean aprovarEmprestimo(double renda, int idade, boolean nomeLimpo) {
 
-        double soma = 0;
-
-        for (double n : notas) {
-            soma += n;
+        if (idade < 18) {
+            return false;
         }
 
-        return soma / notas.length;
+        if (!nomeLimpo) {
+            return false;
+        }
+
+        if (renda < 2500.0) {
+            return false;
+        }
+
+        return true;
     }
 }
 
